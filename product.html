@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box narrow">
+  <span class="pic">{{ p.icon }}</span>
+  <h2>{{ p.name }}</h2>
+  <p>Category: {{ p.category }}</p>
+  <p>{{ p.description }}</p>
+  <p class="price">₹{{ p.price }}</p>
+  <form method="post" action="{% url 'add' p.pk %}">
+    {% csrf_token %}<input type="hidden" name="source" value="product">
+    <button>🛒 Add to Cart</button>
+  </form>
+  <p><a href="{% url 'home' %}">← Back to Home</a></p>
+</div>
+{% endblock %}
