@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+  <h2>Your Cart</h2>
+  {% for i in items %}
+  <div class="row">
+    <span>{{ i.product.icon }} {{ i.product.name }}<br>₹{{ i.product.price }} × {{ i.quantity }}</span>
+    <form method="post" action="{% url 'update' i.product.pk %}">
+      {% csrf_token %}
+      <button class="small" name="action" value="minus">−</button>
+      <b>{{ i.quantity }}</b>
+      <button class="small" name="action" value="plus">+</button>
+      <button class="small" name="action" value="remove">Remove</button>
+    </form>
+    <b>₹{{ i.subtotal }}</b>
+  </div>
+  {% empty %}
+  <p>Your cart is empty.</p>
+  {% endfor %}
+  <div class="row">
+    <a href="{% url 'home' %}">← Continue shopping</a>
+    {% if items %}
+      <span class="price">Total: ₹{{ total }}</span>
+      <a class="btn" href="{% url 'checkout' %}">Checkout</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
