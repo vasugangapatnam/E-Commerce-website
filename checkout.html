@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box narrow">
+  <h2>Checkout</h2>
+  <p class="price">Total: ₹{{ total }}</p>
+  <form method="post">
+    {% csrf_token %}{{ form.as_p }}
+    <p>Payment: Cash on Delivery</p>
+    <button>Place Order</button>
+  </form>
+</div>
+{% endblock %}
